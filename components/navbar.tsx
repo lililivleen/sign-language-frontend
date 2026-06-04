@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Zap, Menu, X } from "lucide-react";
+import { Zap, Menu, X, MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { GithubIcon } from "@/components/ui/github-icon";
 
@@ -63,6 +63,20 @@ export function Navbar() {
           {/* Desktop actions */}
           <div className="hidden md:flex items-center gap-2">
             <Button variant="ghost" size="sm" asChild>
+  <a href="#chat" className="flex items-center gap-1.5">
+    <MessageCircle className="w-4 h-4" />
+    Chat
+  </a>
+</Button>
+
+<Button variant="ghost" size="sm" asChild>
+  <a href="#call" className="flex items-center gap-1.5">
+    <Phone className="w-4 h-4" />
+    Call
+  </a>
+</Button>
+       
+            <Button variant="ghost" size="sm" asChild>
               <a
                 href="https://github.com/vaishnaviinit/sign_language"
                 target="_blank"
@@ -113,6 +127,19 @@ export function Navbar() {
                 </a>
               ))}
               <div className="flex flex-col gap-2 pt-3 border-t border-[#E5E7EB]">
+                <Button variant="outline" size="md" className="w-full" asChild>
+    <a href="#chat" onClick={() => setMenuOpen(false)}>
+      <MessageCircle className="w-4 h-4" />
+      Chat
+    </a>
+  </Button>
+
+  <Button variant="outline" size="md" className="w-full" asChild>
+    <a href="#call" onClick={() => setMenuOpen(false)}>
+      <Phone className="w-4 h-4" />
+      Call
+    </a>
+  </Button>
                 <Button variant="outline" size="md" className="w-full" asChild>
                   <a
                     href="https://github.com/vaishnaviinit/sign_language"
